@@ -17,7 +17,7 @@ export default function HomePage() {
   const [maxBudget, setMaxBudget] = useState("");
   const [selectedTag, setSelectedTag] = useState("Hamisi");
   const [lang, setLang] = useState<LangCode>("AZ");
-
+const [legalModal, setLegalModal] = useState<"privacy" | "terms" | null>(null);
   useEffect(() => {
     const saved = document.cookie
       .split("; ")
@@ -419,6 +419,269 @@ const t = UI_TEXT[lang];
             </div>
           )}
         </section>
+        {/* Haqqımızda bölməsi */}
+      <section id="about" className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm sm:p-10">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#FF7A1A]">
+            Haqqımızda
+          </span>
+          <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+            Səyahət planlamasını sadə, sürətli və şəffaf edirik
+          </h2>
+
+          <div className="mt-5 space-y-4 text-sm leading-relaxed text-white/75 sm:text-base">
+            <p>
+              <strong className="font-semibold text-white">ElGo</strong> səyahət etmək istəyən hər kəs üçün marşrutları, səfər müddətini və təxmini büdcəni bir ekranda müqayisə etməyə imkan verən müasir rəqəmsal səyahət platformasıdır. Ənənəvi və qarışıq axtarış sistemlərindən fərqli olaraq, məqsədimiz istifadəçini onlarla fərqli səhifə arasında itirmədən ən uyğun istiqamətə və seçimə birbaşa yönləndirməkdir.
+            </p>
+            <p>
+              <strong className="font-semibold text-white">İşimiz nədir?</strong> İstifadəçinin seçdiyi çıxış və təyinat nöqtəsinə, tarixlərə və büdcə gözləntisinə uyğun səyahət planlarını, bilet imkanlarını və avtomobil icarəsi seçimlərini vahid və aydın interfeysdə birləşdiririk.
+            </p>
+            <p>
+              <strong className="font-semibold text-white">Məqsədimiz nədir?</strong> Hər kəs üçün səyahət qərarını vaxt itkisi və stress olmadan vermək, xərcləri əvvəlcədən aydın görmək və texnologiyanın gücü ilə səyahət təcrübəsini daha rahat, etibarlı və əlçatan hala gətirməkdir.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 border-t border-white/10 pt-6 sm:grid-cols-3">
+            <div className="rounded-xl border border-white/10 bg-black/25 p-4">
+              <div className="text-sm font-semibold text-[#FF7A1A]">Aydın müqayisə</div>
+              <p className="mt-1 text-xs leading-relaxed text-white/70">
+                Marşrut, müddət və təxmini xərcləri qarışıqlıq olmadan bir baxışda qiymətləndirin.
+              </p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-black/25 p-4">
+              <div className="text-sm font-semibold text-[#FF7A1A]">Vaxta qənaət</div>
+              <p className="mt-1 text-xs leading-relaxed text-white/70">
+                Bilet, səyahət planı və avtomobil icarəsi keçidlərinə tək mərkəzdən sürətli çıxış.
+              </p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-black/25 p-4">
+              <div className="text-sm font-semibold text-[#FF7A1A]">Etibarlı yönləndirmə</div>
+              <p className="mt-1 text-xs leading-relaxed text-white/70">
+                Gizli şərtlər olmadan rəsmi və etibarlı xidmət təminatçılarına birbaşa keçid.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Təklif və iradlar bölməsi */}
+      <section id="feedback" className="mx-auto mt-12 max-w-6xl px-4 sm:px-6">
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm sm:p-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:items-center">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#FF7A1A]">
+                Rəyiniz önəmlidir
+              </span>
+              <h2 className="mt-2 text-2xl font-bold text-white">
+                Təklif və iradlar
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-white/70">
+                ElGo platformasını daha da təkmilləşdirmək üçün fikirlərinizi, iradlarınızı və ya yeni təkliflərinizi bizimlə bölüşün. Hər bir rəy diqqətlə dəyərləndirilir.
+              </p>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                alert("Təşəkkür edirik! Təklif və iradınız qeydə alındı.");
+                e.currentTarget.reset();
+              }}
+              className="space-y-3"
+            >
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <input
+                  type="text"
+                  required
+                  placeholder="Adınız"
+                  className="w-full rounded-xl border border-white/15 bg-black/30 px-4 py-2.5 text-sm text-white placeholder-white/40 outline-none focus:border-[#FF7A1A]"
+                />
+                <input
+                  type="text"
+                  placeholder="E-poçt (istəyə bağlı)"
+                  className="w-full rounded-xl border border-white/15 bg-black/30 px-4 py-2.5 text-sm text-white placeholder-white/40 outline-none focus:border-[#FF7A1A]"
+                />
+              </div>
+              <textarea
+                rows={3}
+                required
+                placeholder="Təklif və ya iradınızı bura yazın..."
+                className="w-full rounded-xl border border-white/15 bg-black/30 px-4 py-2.5 text-sm text-white placeholder-white/40 outline-none focus:border-[#FF7A1A]"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center rounded-xl bg-[#FF7A1A] px-6 py-2.5 text-sm font-semibold text-black transition hover:opacity-90"
+              >
+                Göndər
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="mt-16 border-t border-white/10 bg-black/30 backdrop-blur-sm">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            {/* Brend və qısa məlumat */}
+            <div>
+              <div className="text-xl font-bold tracking-tight text-white">
+                El<span className="text-[#FF7A1A]">Go</span>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-white/70">
+                Marşrutları, müddəti və təxmini büdcəni bir ekranda müqayisə edərək səyahətini sadə və aydın planla.
+              </p>
+            </div>
+
+            {/* Bölmələr */}
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-white/90">
+                Bölmələr
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm text-white/70">
+                <li>
+                  <a href="#about" className="transition hover:text-white">
+                    Haqqımızda
+                  </a>
+                </li>
+                <li>
+                  <a href="#feedback" className="transition hover:text-white">
+                    Təklif və iradlar
+                  </a>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setLegalModal("privacy")}
+                    className="transition hover:text-white"
+                  >
+                    Məxfilik siyasəti
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setLegalModal("terms")}
+                    className="transition hover:text-white"
+                  >
+                    İstifadə şərtləri
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            {/* Əlaqə və Sosial Media */}
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-white/90">
+                Əlaqə və Sosial Media
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm text-white/70">
+                <li>
+                  E-poçt:{" "}
+                  <a
+                    href="mailto:eldostuholding@gmail.com"
+                    className="text-white/90 underline-offset-4 hover:underline"
+                  >
+                    eldostuholding@gmail.com
+                  </a>
+                </li>
+                <li className="pt-1">
+                  <a
+                    href="https://instagram.com/elgo.trip"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/85 transition hover:text-[#FF7A1A]"
+                  >
+                    Instagram: @elgo.trip
+                  </a>
+                </li>
+                <li className="text-xs text-white/50">Veb: elgotrip.com</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
+            <p>© 2026 ElGo. Bütün hüquqlar qorunur.</p>
+            <div className="flex items-center gap-6">
+              <button
+                type="button"
+                onClick={() => setLegalModal("privacy")}
+                className="transition hover:text-white/80"
+              >
+                Məxfilik siyasəti
+              </button>
+              <button
+                type="button"
+                onClick={() => setLegalModal("terms")}
+                className="transition hover:text-white/80"
+              >
+                İstifadə şərtləri
+              </button>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      {/* Hüquqi və Məxfilik Modal Pəncərəsi */}
+      {legalModal && (
+        <div
+          onClick={() => setLegalModal(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#111318] p-6 text-white shadow-2xl sm:p-8"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <h3 className="text-lg font-bold sm:text-xl">
+                {legalModal === "privacy" ? "Məxfilik Siyasəti" : "İstifadə Şərtləri"}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setLegalModal(null)}
+                className="rounded-lg border border-white/15 px-3 py-1 text-xs text-white/80 hover:bg-white/10"
+              >
+                Bağla
+              </button>
+            </div>
+
+            {legalModal === "privacy" ? (
+              <div className="mt-4 space-y-3 text-sm leading-relaxed text-white/75">
+                <p>
+                  <strong className="text-white">1. Ümumi müddəalar:</strong> ElGo (elgotrip.com) istifadəçilərinin məxfiliyinə hörmətlə yanaşır. Platformadan istifadə zamanı axtarış parametrləriniz (istiqamət, tarix, büdcə) yalnız sizə uyğun nəticələri göstərmək məqsədilə emal olunur.
+                </p>
+                <p>
+                  <strong className="text-white">2. Toplanan məlumatlar:</strong> "Təklif və iradlar" bölməsi vasitəsilə könüllü şəkildə təqdim etdiyiniz ad, e-poçt ünvanı və mesaj mətni yalnız sizinlə əlaqə saxlamaq və xidmət keyfiyyətini artırmaq üçün istifadə edilir.
+                </p>
+                <p>
+                  <strong className="text-white">3. Üçüncü tərəf xidmətləri:</strong> Sayt daxilindəki bilet, otel və ya avtomobil icarəsi keçidləri rəsmi tərəfdaş platformalara yönləndirə bilər. Həmin platformalarda edilən əməliyyatlar müvafiq xidmət təminatçısının məxfilik qaydalarına tabedir.
+                </p>
+                <p>
+                  <strong className="text-white">4. Əlaqə:</strong> Məxfiliklə bağlı bütün suallarınız üçün{" "}
+                  <a href="mailto:eldostuholding@gmail.com" className="text-[#FF7A1A] underline">
+                    eldostuholding@gmail.com
+                  </a>{" "}
+                  ünvanına müraciət edə bilərsiniz.
+                </p>
+              </div>
+            ) : (
+              <div className="mt-4 space-y-3 text-sm leading-relaxed text-white/75">
+                <p>
+                  <strong className="text-white">1. Xidmətin mahiyyəti:</strong> ElGo səyahət marşrutlarını, müddəti və təxmini büdcəni müqayisə etməyə kömək edən məlumat və yönləndirmə platformasıdır.
+                </p>
+                <p>
+                  <strong className="text-white">2. Qiymət və məlumat dəqiqliyi:</strong> Platformada göstərilən büdcə və səfər məlumatları məlumatlandırma xarakteri daşıyır. Yekun qiymət və mövcudluq keçid edilən tərəfdaş xidmət təminatçısının səhifəsində təsdiqlənir.
+                </p>
+                <p>
+                  <strong className="text-white">3. İstifadəçi məsuliyyəti:</strong> İstifadəçi platformadan qanunvericiliyə uyğun şəkildə istifadə etməyi, yanlış və ya zərərli məlumat daxil etməməyi öhdəsinə götürür.
+                </p>
+                <p>
+                  <strong className="text-white">4. Dəyişikliklər:</strong> ElGo xidmət keyfiyyətini artırmaq məqsədilə platformanın funksiyalarında və bu şərtlərdə yeniləmələr etmək hüququnu özündə saxlayır.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 </main>
     </div>
   );
