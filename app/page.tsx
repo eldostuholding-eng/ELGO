@@ -54,18 +54,44 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#091224] text-slate-100 font-sans">
-      <header className="border-b border-[#1D3A6F]/80 bg-[#091224]/95 py-5 px-6">
-        <div className="max-w-6xl mx-auto flex items-center gap-3">
-          <span className="text-2xl font-black tracking-tight">
-            <span className="text-[#4B7BEC]">El</span>
-            <span className="text-[#FF6B00]">Go</span>
-          </span>
-          <span className="rounded-md bg-[#FF6B00] px-2 py-0.5 text-[11px] font-bold text-white">
-            Beta Prototip
-          </span>
+      <header className="border-b border-[#1D3A5F]">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="text-2xl font-black tracking-tight">
+              <span className="text-[#4B7BEC]">El</span>
+              <span className="text-[#FF6B00]">Go</span>
+            </span>
+            <span className="rounded-md bg-[#FF6B00]/20 px-2.5 py-1 text-xs font-semibold text-[#FF9A4D] border border-[#FF6B00]/40">
+              Texniki işlər gedir!
+            </span>
+          </div>
+
+          <a
+            href="https://www.instagram.com/elgo.trip/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-3 py-1.5 text-sm hover:bg-white/10 transition"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+            <span>@elgo.trip</span>
+          </a>
         </div>
       </header>
-
       <main className="max-w-6xl mx-auto px-6 py-10 space-y-10">
         <section className="rounded-3xl border border-[#1D3A6F] bg-gradient-to-br from-[#0F2147] via-[#0B1732] to-[#091224] p-7 sm:p-10 space-y-7 shadow-2xl">
           <div className="space-y-3 max-w-2xl">
