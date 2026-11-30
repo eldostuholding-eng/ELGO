@@ -6,6 +6,7 @@ import {
   ElgoData,
   loadElgoData,
 } from "../lib/elgo-store";
+import FloatingFlagBar, { LangCode } from "../components/FloatingFlagBar";
 
 export default function HomePage() {
   const [data, setData] = useState<ElgoData>(DEFAULT_ELGO_DATA);
@@ -15,7 +16,137 @@ export default function HomePage() {
   const [toCity, setToCity] = useState("");
   const [maxBudget, setMaxBudget] = useState("");
   const [selectedTag, setSelectedTag] = useState("Hamisi");
+  const [lang, setLang] = useState<LangCode>("AZ");
 
+  useEffect(() => {
+    const saved = document.cookie
+      .split("; ")
+      .find((r) => r.startsWith("elgotrip_lang="))
+      ?.split("=")[1] as LangCode | undefined;
+
+    if (saved && ["AZ", "RU", "EN", "TR", "AR"].includes(saved)) {
+      setLang(saved);
+    }
+  }, []);
+
+  const handleSelectLang = (nextLang: LangCode) => {
+    setLang(nextLang);
+    document.cookie = `elgotrip_lang=${nextLang}; path=/; max-age=${60 * 60 * 24 * 30}; SameSite=Lax`;
+  };
+ const UI_TEXT: Record<
+  LangCode,
+  {
+    eyebrow: string;
+    heroTitleLine1: string;
+    heroTitleLine2: string;
+    heroSubtitle: string;
+    maintenanceBadge: string;
+    fromCityLabel: string;
+    toCityLabel: string;
+    departureDateLabel: string;
+    returnDateLabel: string;
+    routeAndDateLabel: string;
+    viewTicketsLabel: string;
+    carRentalLabel: string;
+    findComfortableCarLabel: string;
+    selectAffordableCarsLabel: string;
+    viewCarRentalLabel: string;
+    noPlansFoundLabel: string;
+  }
+> = {
+ AZ: {
+    eyebrow: "SƏYAHƏTİNİ SADƏ VƏ AYDIN PLANLA",
+    heroTitleLine1: "Hara gedirik,",
+    heroTitleLine2: "büdcən nə qədərdir?",
+    heroSubtitle: "ElGo ilə marşrutları, müddəti və təxmini büdcəni bir ekranda müqayisə et.",
+    maintenanceBadge: "Texniki işlər gedir!",
+    fromCityLabel: "Haradan",
+    toCityLabel: "Haraya",
+    departureDateLabel: "Gediş tarixi",
+    returnDateLabel: "Qayıdış tarixi",
+    routeAndDateLabel: "Marşrutu və tarixləri seçin",
+    viewTicketsLabel: "Biletlərə bax",
+    carRentalLabel: "Avtomobil icarəsi",
+    findComfortableCarLabel: "Rahat avtomobil tapın",
+    selectAffordableCarsLabel: "Sərfəli variantları seçin",
+    viewCarRentalLabel: "Avtomobil icarəsinə bax",
+    noPlansFoundLabel: "Uyğun səyahət planı tapılmadı",
+  },
+  RU: {
+    eyebrow: "Умный помощник путешествий",
+    heroTitleLine1: "Планируйте поездки",
+    heroTitleLine2: "быстро и удобно",
+    heroSubtitle: data.settings.heroSubtitle,
+    maintenanceBadge: "Идут технические работы!",
+    fromCityLabel: "Откуда",
+    toCityLabel: "Куда",
+    departureDateLabel: "Дата выезда",
+    returnDateLabel: "Дата возврата",
+    routeAndDateLabel: "Выберите маршрут и даты",
+    viewTicketsLabel: "Смотреть билеты",
+    carRentalLabel: "Аренда авто",
+    findComfortableCarLabel: "Найдите комфортный автомобиль",
+    selectAffordableCarsLabel: "Выберите выгодные варианты",
+    viewCarRentalLabel: "Смотреть аренду авто",
+    noPlansFoundLabel: "Подходящие планы поездок не найдены",
+  },
+  EN: {
+    eyebrow: "Smart Travel Assistant",
+    heroTitleLine1: "Plan your trips",
+    heroTitleLine2: "fast and smart",
+    heroSubtitle: data.settings.heroSubtitle,
+    maintenanceBadge: "Maintenance in progress!",
+    fromCityLabel: "From",
+    toCityLabel: "To",
+    departureDateLabel: "Departure date",
+    returnDateLabel: "Return date",
+    routeAndDateLabel: "Select route and dates",
+    viewTicketsLabel: "View tickets",
+    carRentalLabel: "Car rental",
+    findComfortableCarLabel: "Find a comfortable car",
+    selectAffordableCarsLabel: "Select affordable options",
+    viewCarRentalLabel: "View car rental",
+    noPlansFoundLabel: "No matching travel plans found",
+  },
+  TR: {
+    eyebrow: "Akilli Seyahat Asistani",
+    heroTitleLine1: "Seyahatlerini planla",
+    heroTitleLine2: "hizli ve akillica",
+    heroSubtitle: data.settings.heroSubtitle,
+    maintenanceBadge: "Teknik calismalar suruyor!",
+    fromCityLabel: "Nereden",
+    toCityLabel: "Nereye",
+    departureDateLabel: "Gidis tarihi",
+    returnDateLabel: "Donus tarihi",
+    routeAndDateLabel: "Rota ve tarihleri secin",
+    viewTicketsLabel: "Biletleri gor",
+    carRentalLabel: "Arac kiralama",
+    findComfortableCarLabel: "Rahat arac bulun",
+    selectAffordableCarsLabel: "Uygun secenekleri secin",
+    viewCarRentalLabel: "Arac kiralamayi gor",
+    noPlansFoundLabel: "Uygun seyahat plani bulunamadi",
+  },
+  AR: {
+    eyebrow: "مساعد سفر ذكي",
+    heroTitleLine1: "خطط لرحلاتك",
+    heroTitleLine2: "بسرعة وذكاء",
+    heroSubtitle: data.settings.heroSubtitle,
+    maintenanceBadge: "أعمال صيانة جارية!",
+    fromCityLabel: "من أين",
+    toCityLabel: "إلى أين",
+    departureDateLabel: "تاريخ المغادرة",
+    returnDateLabel: "تاريخ العودة",
+    routeAndDateLabel: "اختر المسار والتواريخ",
+    viewTicketsLabel: "عرض التذاكر",
+    carRentalLabel: "تأجير السيارات",
+    findComfortableCarLabel: "اعثر على سيارة مريحة",
+    selectAffordableCarsLabel: "اختر خيارات مناسبة",
+    viewCarRentalLabel: "عرض تأجير السيارات",
+    noPlansFoundLabel: "لم يتم العثور على خطط سفر مناسبة",
+  },
+};
+
+const t = UI_TEXT[lang];
   useEffect(() => {
     const syncData = () => {
       const loaded = loadElgoData();
@@ -53,7 +184,12 @@ export default function HomePage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#091224] text-slate-100 font-sans">
+    <div
+      dir={lang === "AR" ? "rtl" : "ltr"}
+      className="min-h-screen bg-[#091224] text-slate-100 font-sans"
+    >
+      <FloatingFlagBar lang={lang} onSelectLang={handleSelectLang} />
+
       <header className="border-b border-[#1D3A5F]">
         <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -62,7 +198,7 @@ export default function HomePage() {
               <span className="text-[#FF6B00]">Go</span>
             </span>
             <span className="rounded-md bg-[#FF6B00]/20 px-2.5 py-1 text-xs font-semibold text-[#FF9A4D] border border-[#FF6B00]/40">
-              Texniki işlər gedir!
+              {t.maintenanceBadge}
             </span>
           </div>
 
@@ -96,17 +232,17 @@ export default function HomePage() {
         <section className="rounded-3xl border border-[#1D3A6F] bg-gradient-to-br from-[#0F2147] via-[#0B1732] to-[#091224] p-7 sm:p-10 space-y-7 shadow-2xl">
           <div className="space-y-3 max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#FF7A1A]">
-              {data.settings.eyebrow}
+              {t.eyebrow}
             </p>
             <h1 className="text-3xl sm:text-5xl font-black leading-tight text-white">
-              {data.settings.heroTitleLine1}
+              {t.heroTitleLine1}  
               <br />
               <span className="text-[#FF7A1A]">
-                {data.settings.heroTitleLine2}
+                {t.heroTitleLine2}  
               </span>
             </h1>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              {data.settings.heroSubtitle}
+              {t.heroSubtitle}  
             </p>
           </div>
 
@@ -114,7 +250,7 @@ export default function HomePage() {
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
     <div className="rounded-2xl border border-[#1D3A6F] bg-[#091224] p-3.5">
       <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
-        Haradan
+        {t.fromCityLabel}
       </label>
       <input
         type="text"
@@ -127,7 +263,7 @@ export default function HomePage() {
 
     <div className="rounded-2xl border border-[#1D3A6F] bg-[#091224] p-3.5">
       <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
-        Haraya
+        {t.toCityLabel}
       </label>
       <input
         type="text"
@@ -140,7 +276,7 @@ export default function HomePage() {
 
     <div className="rounded-2xl border border-[#1D3A6F] bg-[#091224] p-3.5">
       <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
-        Gediş tarixi
+        {t.departureDateLabel}  
       </label>
       <input
         type="date"
@@ -150,7 +286,7 @@ export default function HomePage() {
 
     <div className="rounded-2xl border border-[#1D3A6F] bg-[#091224] p-3.5">
       <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
-        Dönüş tarixi
+        {t.returnDateLabel}
       </label>
       <input
         type="date"
@@ -161,7 +297,7 @@ export default function HomePage() {
 
   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-[#1D3A6F] bg-[#091224]/90 p-4">
     <p className="text-xs sm:text-sm text-slate-300">
-      Marşrut və tarixi seç, uyğun təyyarə biletlərinə tərəfdaş səhifəsində bax.
+      {t.routeAndDateLabel}
     </p>
     <a
       href="https://www.kiwi.com"
@@ -169,7 +305,7 @@ export default function HomePage() {
       rel="noopener noreferrer sponsored"
       className="inline-flex items-center justify-center rounded-xl bg-[#FF7A1A] px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:opacity-95 shrink-0"
     >
-      Biletlərə Bax →
+      {t.viewTicketsLabel} →
     </a>
   </div>
 </div>
@@ -197,13 +333,13 @@ export default function HomePage() {
 <section className="rounded-2xl border border-[#1D3A6F] bg-[#091224]/90 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
   <div className="space-y-1">
     <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF7A1A]">
-      Avtomobil İcarəsi
+      {t.carRentalLabel}
     </p>
     <h3 className="text-lg sm:text-xl font-bold text-white">
-      Səyahətin üçün rahat maşın tap
+      {t.findComfortableCarLabel}
     </h3>
     <p className="text-sm text-slate-300">
-      Yerli və etibarlı kirayə şirkətlərindən sərfəli avtomobilləri seç.
+      {t.selectAffordableCarsLabel}
     </p>
   </div>
   <a
@@ -212,7 +348,7 @@ export default function HomePage() {
     rel="noopener noreferrer sponsored"
     className="inline-flex items-center justify-center rounded-xl bg-[#FF7A1A] px-5 py-3 text-sm font-bold text-white shadow-md transition hover:opacity-95 shrink-0"
   >
-    Araba Kiralama →
+    {t.viewCarRentalLabel} →
   </a>
 </section>
         <section className="space-y-5">
@@ -224,7 +360,7 @@ export default function HomePage() {
 
           {filteredTrips.length === 0 ? (
             <div className="rounded-2xl border border-[#1D3A6F] bg-[#0E1B36]/70 p-8 text-center text-slate-300">
-              Secdiyiniz filtr uzre plan tapilmadi.
+              {t.noPlansFoundLabel}
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -283,7 +419,7 @@ export default function HomePage() {
             </div>
           )}
         </section>
-      </main>
+</main>
     </div>
   );
 }
