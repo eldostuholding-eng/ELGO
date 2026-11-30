@@ -168,7 +168,27 @@ export default function HomePage() {
             })}
           </div>
         </section>
-
+<section className="rounded-2xl border border-[#1D3A6F] bg-[#091224]/90 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+  <div className="space-y-1">
+    <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF7A1A]">
+      Avtomobil İcarəsi
+    </p>
+    <h3 className="text-lg sm:text-xl font-bold text-white">
+      Səyahətin üçün rahat maşın tap
+    </h3>
+    <p className="text-sm text-slate-300">
+      Yerli və etibarlı kirayə şirkətlərindən sərfəli avtomobilləri seç.
+    </p>
+  </div>
+  <a
+    href="https://localrent.tpm.lv/P7TJeMe2"
+    target="_blank"
+    rel="noopener noreferrer sponsored"
+    className="inline-flex items-center justify-center rounded-xl bg-[#FF7A1A] px-5 py-3 text-sm font-bold text-white shadow-md transition hover:opacity-95 shrink-0"
+  >
+    Araba Kiralama →
+  </a>
+</section>
         <section className="space-y-5">
           <div className="flex items-center justify-between">
             <h2 className="text-xl sm:text-2xl font-bold text-white">
