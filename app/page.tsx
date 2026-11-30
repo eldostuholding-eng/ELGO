@@ -110,43 +110,69 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-2xl border border-[#1D3A6F] bg-[#091224]/90 p-4">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Haradan
-              </label>
-              <input
-                value={fromCity}
-                onChange={(e) => setFromCity(e.target.value)}
-                className="w-full bg-transparent text-sm sm:text-base font-semibold text-white outline-none"
-              />
-            </div>
+          <div className="space-y-4">
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <div className="rounded-2xl border border-[#1D3A6F] bg-[#091224] p-3.5">
+      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+        Haradan
+      </label>
+      <input
+        type="text"
+        value={fromCity}
+        onChange={(e) => setFromCity(e.target.value)}
+        placeholder="Məsələn: Bakı"
+        className="w-full bg-transparent text-sm sm:text-base text-white placeholder:text-slate-400 focus:outline-none"
+      />
+    </div>
 
-            <div className="rounded-2xl border border-[#1D3A6F] bg-[#091224]/90 p-4">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Haraya (seher ve ya tur)
-              </label>
-              <input
-                value={toCity}
-                onChange={(e) => setToCity(e.target.value)}
-                placeholder="Meselen: Istanbul, Seki..."
-                className="w-full bg-transparent text-sm sm:text-base font-semibold text-white placeholder:text-slate-500 outline-none"
-              />
-            </div>
+    <div className="rounded-2xl border border-[#1D3A6F] bg-[#091224] p-3.5">
+      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+        Haraya
+      </label>
+      <input
+        type="text"
+        value={toCity}
+        onChange={(e) => setToCity(e.target.value)}
+        placeholder="Məsələn: İstanbul"
+        className="w-full bg-transparent text-sm sm:text-base text-white placeholder:text-slate-400 focus:outline-none"
+      />
+    </div>
 
-            <div className="rounded-2xl border border-[#1D3A6F] bg-[#091224]/90 p-4">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Maksimum budce ($)
-              </label>
-              <input
-                type="number"
-                value={maxBudget}
-                onChange={(e) => setMaxBudget(e.target.value)}
-                placeholder="Meselen: 350"
-                className="w-full bg-transparent text-sm sm:text-base font-semibold text-white placeholder:text-slate-500 outline-none"
-              />
-            </div>
-          </div>
+    <div className="rounded-2xl border border-[#1D3A6F] bg-[#091224] p-3.5">
+      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+        Gediş tarixi
+      </label>
+      <input
+        type="date"
+        className="w-full bg-transparent text-sm sm:text-base text-white focus:outline-none"
+      />
+    </div>
+
+    <div className="rounded-2xl border border-[#1D3A6F] bg-[#091224] p-3.5">
+      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+        Dönüş tarixi
+      </label>
+      <input
+        type="date"
+        className="w-full bg-transparent text-sm sm:text-base text-white focus:outline-none"
+      />
+    </div>
+  </div>
+
+  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-[#1D3A6F] bg-[#091224]/90 p-4">
+    <p className="text-xs sm:text-sm text-slate-300">
+      Marşrut və tarixi seç, uyğun təyyarə biletlərinə tərəfdaş səhifəsində bax.
+    </p>
+    <a
+      href="https://www.kiwi.com"
+      target="_blank"
+      rel="noopener noreferrer sponsored"
+      className="inline-flex items-center justify-center rounded-xl bg-[#FF7A1A] px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:opacity-95 shrink-0"
+    >
+      Biletlərə Bax →
+    </a>
+  </div>
+</div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             {data.settings.tags.map((tag) => {
